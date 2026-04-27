@@ -13,14 +13,14 @@ div#Calculator {
 }
 .digitsDisplay {
     display: flex;
-    width: 450px;
-    border: 2px solid black;
+    width: 350px;
+    height: 50px;
     border-radius: 16px;
-    flex: 1;
-    margin: 5px;
+    margin: 0px;
+    background-color: rgb(211, 203, 203);
+    border: 1px solid rgb(70, 48, 48);
     justify-content: end;
     align-items: center;
-    background-color: rgb(211, 203, 203);
 }
 .buttons {
     width: 500px;
@@ -71,4 +71,22 @@ div#Calculator {
     align-items: center;
     border: 1px solid black;
     margin: 5px
+}
+div.clear {
+    width: 100px;
+    height: 50px;
+    background-color: rgb(121, 112, 112);
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#Calculator .digitsDisplayWrapper {
+    display: flex;
+    width: 480px;
+    height: 50px;
+    border-radius: 16px;
+    justify-content: space-between;
+    margin: 5px;
+
 }
