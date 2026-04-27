@@ -1,10 +1,10 @@
 const Calculator = document.querySelector("#Calculator");
 // console.log(Calculator);
 function handleClick(element, calculatorState) {
-    if(element.dataset.x === undefined) return;
+    if(element === undefined) return;
     const regNumbers = /[0-9]/;
     const regOperations = RegExp("[\+-/\*]");
-    const value = element.dataset.x;
+    const value = element;
     //checks if a number
     if (regNumbers.test(value)) {
         if (calculatorState.operatorPressed === true) {
@@ -97,7 +97,7 @@ function updateDsiplay(calculatorState) {
 
 Calculator.addEventListener("click",(e)=> {
     let targetButton = e.target;
-    handleClick(targetButton, calculatorState);
+    handleClick(targetButton.dataset.x, calculatorState);
 })
 
 const calculatorState = {
@@ -108,22 +108,6 @@ const calculatorState = {
     currentValue: "",
     displayedValue: "",
 }
-// document.addEventListener("keypress", (e)=> {
-//     console.log(e.key);
-    
-//     if (RegExp("[0-9]").test(e.key)) {
-//         calculatorState.currentValue += e.key;
-//         updateDsiplay(calculatorState);
-//     } else if (RegExp("[\+-/\*]").test(e.key)) {
-//         if (calculatorState.currentValue.length === 0) {
-            
-//         } else if (calculatorState.currentValue.length > 0 && calculatorState.operatorPressed === false){
-
-//             calculatorState.operatorPressed = true;
-//             calculate(calculatorState);
-//             calculatorState.currentValue += e.key;
-//         }
-//     } else if (e.key = "=") {
-//         calculate(calculatorState);1
-//     }
-// })
+document.addEventListener("keypress", (e)=> {
+    handleClick(e.key,calculatorState);
+})
